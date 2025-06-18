@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:leafspec/constants.dart';
 import 'package:leafspec/models/plants.dart';
+import 'package:leafspec/models/species.dart';
 import 'package:leafspec/ui/screens/widgets/plant_widget.dart';
+import 'package:leafspec/ui/screens/widgets/species_widget.dart';
 
 class FavoritePage extends StatefulWidget {
-  final List<Plant> favoritedPlants;
+  final List<Species> favoritedPlants;
   const FavoritePage({super.key, required this.favoritedPlants});
 
   @override
@@ -48,8 +50,8 @@ class _FavoritePageState extends State<FavoritePage> {
                   scrollDirection: Axis.vertical,
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (BuildContext context, int index) {
-                    return PlantWidget(
-                        index: index, plantList: widget.favoritedPlants);
+                    return SpeciesWidget(
+                        index: index, speciesList: widget.favoritedPlants);
                   }),
             ),
     );

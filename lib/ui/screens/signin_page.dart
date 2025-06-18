@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:leafspec/constants.dart';
+import 'package:leafspec/models/species.dart';
+import 'package:leafspec/services/species_services.dart';
+import 'package:leafspec/services/user_store.dart';
 import 'package:leafspec/ui/root_page.dart';
 import 'package:leafspec/ui/screens/forgot_password.dart';
 import 'package:leafspec/ui/screens/signup_page.dart';
 import 'package:leafspec/ui/screens/widgets/custom_textfield.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:leafspec/ui/screens/widgets/authentication_validations.dart';
+import 'package:leafspec/models/user.dart';
+import 'package:leafspec/services/google_signIn.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -24,8 +29,7 @@ class _SignInState extends State<SignIn> {
 
   Future<void> signIn(
       BuildContext context, String email, String password) async {
-    var url =
-        Uri.parse('${Constants.ip}/sign_in'); // Replace with your backend URL
+    var url = Uri.parse('${Constants.ip}/sign_in');
     var response = await http.post(
       url,
       headers: <String, String>{
@@ -39,7 +43,22 @@ class _SignInState extends State<SignIn> {
 
     if (response.statusCode == 200) {
       var data = jsonDecode(response.body);
-      print("Login successful! User ID: ${data['user_id']}");
+      var userdata = data['user'];
+      print('User data: $userdata');
+      User user = User(
+          id: userdata['_id'],
+          name: userdata['name'],
+          email: userdata['email'],
+          password: userdata['password'],
+          profilePic:
+              Image(image: ExactAssetImage('assets/images/profile.jpg')),
+          favorites: (userdata['favourites'] != null
+              ? userdata['favourites'].cast<String>()
+              : []));
+      print(user.favorites);
+      UserStore().setUser(user);
+      SpeciesStore().setFavorited();
+      print("Login successful! User ID: ${user}");
       Navigator.pushReplacement(
           context,
           PageTransition(
@@ -70,7 +89,8 @@ class _SignInState extends State<SignIn> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.asset('assets/images/signin.png'),
+                Image.asset('assets/images/signin.png',
+                    height: size.height * .32, width: size.width),
                 const Text(
                   'Sign In',
                   style: TextStyle(
@@ -100,6 +120,11 @@ class _SignInState extends State<SignIn> {
                       signIn(context, emailController.text,
                           passwordController.text);
                     }
+                    // Navigator.pushReplacement(
+                    //     context,
+                    //     PageTransition(
+                    //         child: const RootPage(),
+                    //         type: PageTransitionType.bottomToTop));
                   },
                   child: Container(
                     width: size.width,
@@ -148,7 +173,7 @@ class _SignInState extends State<SignIn> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 10),
                 const Row(
                   children: [
                     Expanded(child: Divider()),
@@ -159,7 +184,44 @@ class _SignInState extends State<SignIn> {
                     Expanded(child: Divider()),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(
+                  height: 20,
+                ),
+                GestureDetector(
+                    onTap: () async {
+                      final GoogleSignInService _googleSignInService =
+                          GoogleSignInService();
+                      _googleSignInService.signInWithGoogle(context);
+                    },
+                    child: Center(
+                      child: Container(
+                        width: size.width,
+                        decoration: BoxDecoration(
+                            border: Border.all(color: Constants.primaryColor),
+                            borderRadius: BorderRadius.circular(10)),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 15),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            SizedBox(
+                              height: 30,
+                              child: Image.asset('assets/images/google.png'),
+                            ),
+                            Text(
+                              'Sign In with Google',
+                              style: TextStyle(
+                                color: Constants.blackColor,
+                                fontSize: 18.0,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )),
+                const SizedBox(
+                  height: 20,
+                ),
                 GestureDetector(
                   onTap: () {
                     Navigator.pushReplacement(

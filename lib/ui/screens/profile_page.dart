@@ -1,9 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:leafspec/constants.dart';
+import 'package:leafspec/models/user.dart';
+import 'package:leafspec/services/user_store.dart';
+import 'package:leafspec/ui/screens/favorite_page.dart';
+import 'package:leafspec/ui/screens/settings.dart';
+import 'package:leafspec/ui/screens/signin_page.dart';
+import 'package:leafspec/ui/screens/widgets/logout_dialog.dart';
 import 'package:leafspec/ui/screens/widgets/profile_widget.dart';
+import 'package:page_transition/page_transition.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
+
+  @override
+  State<ProfilePage> createState() => _ProfileState();
+}
+
+class _ProfileState extends State<ProfilePage> {
+  User user = UserStore().getUser();
+
+  void showLogoutDialog(BuildContext context) async {
+    final bool? shouldLogout = await showDialog<bool>(
+      context: context,
+      builder: (context) => const LogoutConfirmationDialog(),
+    );
+
+    if (shouldLogout == true) {
+      Navigator.pushReplacement(
+          context,
+          PageTransition(
+              child: const SignIn(), type: PageTransitionType.rightToLeft));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +67,7 @@ class ProfilePage extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    'John Doe',
+                    user.name,
                     style: TextStyle(
                       color: Constants.blackColor,
                       fontSize: 20,
@@ -52,7 +80,7 @@ class ProfilePage extends StatelessWidget {
               ),
             ),
             Text(
-              'johndoe@gmail.com',
+              user.email,
               style: TextStyle(
                 color: Constants.blackColor.withOpacity(.3),
               ),
@@ -63,16 +91,25 @@ class ProfilePage extends StatelessWidget {
             SizedBox(
               height: size.height * .7,
               width: size.width,
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   ProfileWidget(
                     icon: Icons.person,
                     title: 'My Profile',
                   ),
-                  ProfileWidget(
-                    icon: Icons.settings,
-                    title: 'Settings',
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          PageTransition(
+                              child: RootWidget(),
+                              type: PageTransitionType.rightToLeft));
+                    },
+                    child: ProfileWidget(
+                      icon: Icons.settings,
+                      title: 'Settings',
+                    ),
                   ),
                   ProfileWidget(
                     icon: Icons.notifications,
@@ -86,9 +123,14 @@ class ProfilePage extends StatelessWidget {
                     icon: Icons.share,
                     title: 'Share',
                   ),
-                  ProfileWidget(
-                    icon: Icons.logout,
-                    title: 'Log Out',
+                  GestureDetector(
+                    onTap: () {
+                      showLogoutDialog(context);
+                    },
+                    child: ProfileWidget(
+                      icon: Icons.logout,
+                      title: 'Log Out',
+                    ),
                   ),
                 ],
               ),

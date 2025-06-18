@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:leafspec/constants.dart';
 import 'package:leafspec/models/plants.dart';
+import 'package:leafspec/models/species.dart';
 import 'package:leafspec/ui/screens/widgets/plant_widget.dart';
+import 'package:leafspec/ui/screens/widgets/species_widget.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:leafspec/ui/screens/detail_page.dart';
 
 class SearchPage extends StatefulWidget {
-  final List<Plant> addedToCartPlants;
-  const SearchPage({super.key, required this.addedToCartPlants});
+  final List<Species> speciesList;
+  const SearchPage({super.key, required this.speciesList});
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -15,13 +17,14 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   TextEditingController _searchController = TextEditingController();
-  List<Plant> plantList = Plant.plantList;
-  List<Plant> filteredPlantList = [];
+  //List<Plant> plantList = Plant.plantList;
+  
+  List<Species> filteredPlantList = [];
 
   @override
   void initState() {
     super.initState();
-    filteredPlantList = plantList; // Initially show all plants
+    filteredPlantList = widget.speciesList; 
     _searchController.addListener(_filterPlants);
   }
 
@@ -35,8 +38,8 @@ class _SearchPageState extends State<SearchPage> {
   void _filterPlants() {
     String query = _searchController.text.toLowerCase();
     setState(() {
-      filteredPlantList = plantList.where((plant) {
-        return plant.plantName.toLowerCase().contains(query); // Filter by name
+      filteredPlantList = widget.speciesList.where((plant) {
+        return plant.commonName.toLowerCase().contains(query); 
       }).toList();
     });
   }
@@ -113,13 +116,13 @@ class _SearchPageState extends State<SearchPage> {
                               context,
                               PageTransition(
                                 child: DetailPage(
-                                    plantId: filteredPlantList[index].plantId),
+                                    species: filteredPlantList[index]),
                                 type: PageTransitionType.bottomToTop,
                               ),
                             );
                           },
-                          child: PlantWidget(
-                              index: index, plantList: filteredPlantList),
+                          child: SpeciesWidget(
+                              index: index, speciesList: filteredPlantList),
                         );
                       },
                     ),

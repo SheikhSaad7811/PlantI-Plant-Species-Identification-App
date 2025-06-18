@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:leafspec/constants.dart';
+import 'package:leafspec/models/user.dart';
+import 'package:leafspec/services/user_store.dart';
 import 'package:leafspec/ui/root_page.dart';
 import 'package:leafspec/ui/screens/widgets/custom_textfield.dart';
 import 'package:leafspec/ui/screens/signin_page.dart';
@@ -35,7 +37,20 @@ class _SignUpState extends State<SignUp> {
     );
 
     if (response.statusCode == 200) {
-      print('User added successfully');
+      var data = jsonDecode(response.body);
+      var userdata = data['user'];
+      print('User data: $userdata');
+      User user = User(
+          id: userdata['_id'],
+          name: userdata['name'],
+          email: userdata['email'],
+          password: userdata['password'],
+          profilePic:
+              Image(image: ExactAssetImage('assets/images/profile.jpg')),
+          favorites: []);
+
+      UserStore().setUser(user);
+      print("Sign Up successful! User ID: ${user}");
       Navigator.pushReplacement(
           context,
           PageTransition(
@@ -75,7 +90,8 @@ class _SignUpState extends State<SignUp> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.asset('assets/images/signup.png'),
+                Image.asset('assets/images/signup.png',
+                    height: size.height * .32, width: size.width),
                 const Text(
                   'Sign Up',
                   style: TextStyle(
@@ -144,6 +160,37 @@ class _SignUpState extends State<SignUp> {
                     Expanded(child: Divider()),
                   ],
                 ),
+                const SizedBox(height: 20),
+                GestureDetector(
+                    onTap: () async {
+                      //signInWithGoogle(context);
+                    },
+                    child: Center(
+                      child: Container(
+                        width: size.width,
+                        decoration: BoxDecoration(
+                            border: Border.all(color: Constants.primaryColor),
+                            borderRadius: BorderRadius.circular(10)),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 15),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            SizedBox(
+                              height: 30,
+                              child: Image.asset('assets/images/google.png'),
+                            ),
+                            Text(
+                              'Register with Google',
+                              style: TextStyle(
+                                color: Constants.blackColor,
+                                fontSize: 18.0,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )),
                 const SizedBox(height: 20),
                 GestureDetector(
                   onTap: () {

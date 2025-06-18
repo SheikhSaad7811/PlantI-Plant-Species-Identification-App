@@ -2,6 +2,8 @@ import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.da
 import 'package:flutter/material.dart';
 import 'package:leafspec/constants.dart';
 import 'package:leafspec/models/plants.dart';
+import 'package:leafspec/models/species.dart';
+import 'package:leafspec/services/species_services.dart';
 import 'package:leafspec/ui/scan_page.dart';
 import 'package:leafspec/ui/screens/search_page.dart';
 import 'package:leafspec/ui/screens/favorite_page.dart';
@@ -17,7 +19,28 @@ class RootPage extends StatefulWidget {
 }
 
 class _RootPageState extends State<RootPage> {
-  List<Plant> favorites = [];
+
+    List<Species> speciesList = [];
+  List<Species> recommendedSpecies = [];
+  List<Species> limitedSpeciesList = [];
+  @override
+  void initState() {
+    super.initState();
+
+    setState(() {
+      SpeciesStore().isLoading = true;
+    });
+
+    SpeciesStore().loadSpecies().then((_) {
+      setState(() {
+        speciesList = SpeciesStore().speciesData;
+        recommendedSpecies = SpeciesStore().recommendedSpecies;
+        limitedSpeciesList = SpeciesStore().limitedSpeciesList;
+      });
+    });
+  }
+  
+  List<Species> favorites = [];
   List<Plant> myCart = [];
 
   int _bottomNavIndex = 0;
@@ -25,12 +48,16 @@ class _RootPageState extends State<RootPage> {
   //List of the pages
   List<Widget> _widgetOptions() {
     return [
-      const HomePage(),
+      HomePage(
+        speciesList: speciesList,
+        recommendedSpecies: recommendedSpecies,
+        limitedSpeciesList: limitedSpeciesList, 
+      ),
       FavoritePage(
         favoritedPlants: favorites,
       ),
       SearchPage(
-        addedToCartPlants: myCart,
+        speciesList: speciesList,
       ),
       const ProfilePage(),
     ];
@@ -107,7 +134,8 @@ class _RootPageState extends State<RootPage> {
           onTap: (index) {
             setState(() {
               _bottomNavIndex = index;
-              final List<Plant> favoritedPlants = Plant.getFavoritedPlants();
+              final List<Species> favoritedPlants =
+                  Species.getFavoritedPlants();
               final List<Plant> addedToCartPlants = Plant.addedToCartPlants();
 
               favorites = favoritedPlants;

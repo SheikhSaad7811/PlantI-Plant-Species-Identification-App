@@ -1,0 +1,82 @@
+[
+    {
+      "name": "Arabian Peninsula",
+      "latitude": 24.133333,
+      "longitude": 45.0
+    },
+    {
+      "name": "Mediterranean",
+      "latitude": 34.553127,
+      "longitude": 18.048012
+    },
+    {
+      "name": "North America",
+      "latitude": 40.7128,
+      "longitude": -74.0060
+    },
+    {
+      "name": "South America",
+      "latitude": -10.7809,
+      "longitude": -53.5993
+    },
+    {
+      "name": "Europe",
+      "latitude": 48.8566,
+      "longitude": 2.3522
+    },
+    {
+      "name": "Asia",
+      "latitude": 34.0479,
+      "longitude": 100.6197
+    },
+    {
+      "name": "Africa",
+      "latitude": 8.7832,
+      "longitude": 34.5085
+    },
+    {
+      "name": "Australia",
+      "latitude": -25.2744,
+      "longitude": 133.7751
+    },
+    {
+      "name": "Tropical regions",
+      "latitude": 0.0,
+      "longitude": 0.0
+    },
+    {
+      "name": "India",
+      "latitude": 20.5937,
+      "longitude": 78.9629
+    },
+    {
+      "name": "China",
+      "latitude": 35.8617,
+      "longitude": 104.1954
+    },
+    {
+      "name": "Japan",
+      "latitude": 36.2048,
+      "longitude": 138.2529
+    },
+    {
+      "name": "Southeast Asia",
+      "latitude": 4.2105,
+      "longitude": 101.9758
+    },
+    {
+      "name": "Central America",
+      "latitude": 15.7835,
+      "longitude": -90.2308
+    },
+    {
+      "name": "Caribbean",
+      "latitude": 18.7357,
+      "longitude": -70.1627
+    },
+    {
+      "name": "Middle East",
+      "latitude": 29.2985,
+      "longitude": 42.5510
+    }
+  ]

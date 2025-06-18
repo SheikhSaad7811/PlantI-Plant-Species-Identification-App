@@ -23,9 +23,9 @@ class PlantWidget extends StatelessWidget {
         Navigator.push(
             context,
             PageTransition(
-                child: DetailPage(
-                  plantId: plantList[index].plantId,
-                ),
+                // child: DetailPage(
+                //   plantId: plantList[index].plantId,
+                // ),
                 type: PageTransitionType.bottomToTop));
       },
       child: Container(
