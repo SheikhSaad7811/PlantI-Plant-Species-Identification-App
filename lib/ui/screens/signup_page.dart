@@ -150,48 +150,49 @@ class _SignUpState extends State<SignUp> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                const Row(
-                  children: [
-                    Expanded(child: Divider()),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Text('OR'),
-                    ),
-                    Expanded(child: Divider()),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                GestureDetector(
-                    onTap: () async {
-                      //signInWithGoogle(context);
-                    },
-                    child: Center(
-                      child: Container(
-                        width: size.width,
-                        decoration: BoxDecoration(
-                            border: Border.all(color: Constants.primaryColor),
-                            borderRadius: BorderRadius.circular(10)),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            SizedBox(
-                              height: 30,
-                              child: Image.asset('assets/images/google.png'),
-                            ),
-                            Text(
-                              'Register with Google',
-                              style: TextStyle(
-                                color: Constants.blackColor,
-                                fontSize: 18.0,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )),
-                const SizedBox(height: 20),
+                // Google Sign-In Button - Commented Out
+                // const Row(
+                //   children: [
+                //     Expanded(child: Divider()),
+                //     Padding(
+                //       padding: EdgeInsets.symmetric(horizontal: 10),
+                //       child: Text('OR'),
+                //     ),
+                //     Expanded(child: Divider()),
+                //   ],
+                // ),
+                // const SizedBox(height: 20),
+                // GestureDetector(
+                //     onTap: () async {
+                //       //signInWithGoogle(context);
+                //     },
+                //     child: Center(
+                //       child: Container(
+                //         width: size.width,
+                //         decoration: BoxDecoration(
+                //             border: Border.all(color: Constants.primaryColor),
+                //             borderRadius: BorderRadius.circular(10)),
+                //         padding: const EdgeInsets.symmetric(
+                //             horizontal: 10, vertical: 15),
+                //         child: Row(
+                //           mainAxisAlignment: MainAxisAlignment.spaceAround,
+                //           children: [
+                //             SizedBox(
+                //               height: 30,
+                //               child: Image.asset('assets/images/google.png'),
+                //             ),
+                //             Text(
+                //               'Register with Google',
+                //               style: TextStyle(
+                //                 color: Constants.blackColor,
+                //                 fontSize: 18.0,
+                //               ),
+                //             ),
+                //           ],
+                //         ),
+                //       ),
+                //     )),
+                // const SizedBox(height: 20),
                 GestureDetector(
                   onTap: () {
                     Navigator.pushReplacement(

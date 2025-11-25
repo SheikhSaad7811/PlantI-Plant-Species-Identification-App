@@ -107,10 +107,10 @@ class _HomePageState extends State<HomePage> {
                                     focusedBorder: InputBorder.none,
                                   ),
                                 )),
-                                Icon(
-                                  Icons.mic,
-                                  color: Colors.black54.withOpacity(.6),
-                                ),
+                                // Icon(
+                                //   Icons.mic,
+                                //   color: Colors.black54.withOpacity(.6),
+                                // ),
                               ],
                             ),
                           )
@@ -161,7 +161,8 @@ class _HomePageState extends State<HomePage> {
                                     context,
                                     PageTransition(
                                         child: DetailPage(
-                                          species: widget.recommendedSpecies[index],
+                                          species:
+                                              widget.recommendedSpecies[index],
                                         ),
                                         type: PageTransitionType.bottomToTop));
                               },
@@ -190,11 +191,11 @@ class _HomePageState extends State<HomePage> {
                                           onPressed: () {
                                             setState(() {
                                               bool isFavorited =
-                                                  toggleIsFavorated(
-                                                      widget.speciesList[index]
-                                                          .isFavorated);
-                                              widget.speciesList[index].isFavorated =
-                                                  isFavorited;
+                                                  toggleIsFavorated(widget
+                                                      .speciesList[index]
+                                                      .isFavorated);
+                                              widget.speciesList[index]
+                                                  .isFavorated = isFavorited;
                                               UserStore().updateFavorites(
                                                   widget.speciesList[index]
                                                       .scientificName,
@@ -203,7 +204,8 @@ class _HomePageState extends State<HomePage> {
                                             });
                                           },
                                           icon: Icon(
-                                            widget.speciesList[index].isFavorated ==
+                                            widget.speciesList[index]
+                                                        .isFavorated ==
                                                     true
                                                 ? Icons.favorite
                                                 : Icons.favorite_border,
@@ -237,7 +239,8 @@ class _HomePageState extends State<HomePage> {
                                             ),
                                           ),
                                           Text(
-                                            widget.speciesList[index].commonName,
+                                            widget
+                                                .speciesList[index].commonName,
                                             style: const TextStyle(
                                               color: Colors.white70,
                                               fontSize: 15,
@@ -274,12 +277,12 @@ class _HomePageState extends State<HomePage> {
                           itemBuilder: (BuildContext context, int index) {
                             return GestureDetector(
                               onTap: () {
-
                                 Navigator.push(
                                     context,
                                     PageTransition(
                                         child: DetailPage(
-                                          species: widget.limitedSpeciesList[index],
+                                          species:
+                                              widget.limitedSpeciesList[index],
                                         ),
                                         type: PageTransitionType.bottomToTop));
                               },

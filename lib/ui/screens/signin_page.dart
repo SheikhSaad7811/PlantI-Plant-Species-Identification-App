@@ -10,7 +10,7 @@ import 'package:leafspec/ui/screens/widgets/custom_textfield.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:leafspec/ui/screens/widgets/authentication_validations.dart';
 import 'package:leafspec/models/user.dart';
-import 'package:leafspec/services/google_signIn.dart';
+// import 'package:leafspec/services/google_signIn.dart'; // Commented out - Google Sign-In disabled
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -174,54 +174,55 @@ class _SignInState extends State<SignIn> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Row(
-                  children: [
-                    Expanded(child: Divider()),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Text('OR'),
-                    ),
-                    Expanded(child: Divider()),
-                  ],
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                GestureDetector(
-                    onTap: () async {
-                      final GoogleSignInService _googleSignInService =
-                          GoogleSignInService();
-                      _googleSignInService.signInWithGoogle(context);
-                    },
-                    child: Center(
-                      child: Container(
-                        width: size.width,
-                        decoration: BoxDecoration(
-                            border: Border.all(color: Constants.primaryColor),
-                            borderRadius: BorderRadius.circular(10)),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            SizedBox(
-                              height: 30,
-                              child: Image.asset('assets/images/google.png'),
-                            ),
-                            Text(
-                              'Sign In with Google',
-                              style: TextStyle(
-                                color: Constants.blackColor,
-                                fontSize: 18.0,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )),
-                const SizedBox(
-                  height: 20,
-                ),
+                // Google Sign-In Button - Commented Out
+                // const Row(
+                //   children: [
+                //     Expanded(child: Divider()),
+                //     Padding(
+                //       padding: EdgeInsets.symmetric(horizontal: 10),
+                //       child: Text('OR'),
+                //     ),
+                //     Expanded(child: Divider()),
+                //   ],
+                // ),
+                // const SizedBox(
+                //   height: 20,
+                // ),
+                // GestureDetector(
+                //     onTap: () async {
+                //       final GoogleSignInService _googleSignInService =
+                //           GoogleSignInService();
+                //       _googleSignInService.signInWithGoogle(context);
+                //     },
+                //     child: Center(
+                //       child: Container(
+                //         width: size.width,
+                //         decoration: BoxDecoration(
+                //             border: Border.all(color: Constants.primaryColor),
+                //             borderRadius: BorderRadius.circular(10)),
+                //         padding: const EdgeInsets.symmetric(
+                //             horizontal: 10, vertical: 15),
+                //         child: Row(
+                //           mainAxisAlignment: MainAxisAlignment.spaceAround,
+                //           children: [
+                //             SizedBox(
+                //               height: 30,
+                //               child: Image.asset('assets/images/google.png'),
+                //             ),
+                //             Text(
+                //               'Sign In with Google',
+                //               style: TextStyle(
+                //                 color: Constants.blackColor,
+                //                 fontSize: 18.0,
+                //               ),
+                //             ),
+                //           ],
+                //         ),
+                //       ),
+                //     )),
+                // const SizedBox(
+                //   height: 20,
+                // ),
                 GestureDetector(
                   onTap: () {
                     Navigator.pushReplacement(

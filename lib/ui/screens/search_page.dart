@@ -18,13 +18,13 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
   TextEditingController _searchController = TextEditingController();
   //List<Plant> plantList = Plant.plantList;
-  
+
   List<Species> filteredPlantList = [];
 
   @override
   void initState() {
     super.initState();
-    filteredPlantList = widget.speciesList; 
+    filteredPlantList = widget.speciesList;
     _searchController.addListener(_filterPlants);
   }
 
@@ -39,7 +39,7 @@ class _SearchPageState extends State<SearchPage> {
     String query = _searchController.text.toLowerCase();
     setState(() {
       filteredPlantList = widget.speciesList.where((plant) {
-        return plant.commonName.toLowerCase().contains(query); 
+        return plant.commonName.toLowerCase().contains(query);
       }).toList();
     });
   }
@@ -85,10 +85,10 @@ class _SearchPageState extends State<SearchPage> {
                             ),
                           ),
                         ),
-                        Icon(
-                          Icons.mic,
-                          color: Colors.black54.withOpacity(.6),
-                        ),
+                        // Icon(
+                        //   Icons.mic,
+                        //   color: Colors.black54.withOpacity(.6),
+                        // ),
                       ],
                     ),
                   )

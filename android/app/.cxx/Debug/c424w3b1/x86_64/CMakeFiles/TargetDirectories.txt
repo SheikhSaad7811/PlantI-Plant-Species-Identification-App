@@ -1,2 +1,0 @@
-D:/university/fyp/fyp app/leafspec/android/app/.cxx/Debug/c424w3b1/x86_64/CMakeFiles/edit_cache.dir
-D:/university/fyp/fyp app/leafspec/android/app/.cxx/Debug/c424w3b1/x86_64/CMakeFiles/rebuild_cache.dir

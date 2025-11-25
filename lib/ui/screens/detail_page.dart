@@ -348,7 +348,7 @@ class DetailPage extends StatelessWidget {
   Widget _buildCareDetailItem(IconData icon, String label, String value,
       {Color color = Colors.green}) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(16),

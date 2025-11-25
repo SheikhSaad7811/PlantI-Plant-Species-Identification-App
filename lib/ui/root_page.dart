@@ -19,8 +19,7 @@ class RootPage extends StatefulWidget {
 }
 
 class _RootPageState extends State<RootPage> {
-
-    List<Species> speciesList = [];
+  List<Species> speciesList = [];
   List<Species> recommendedSpecies = [];
   List<Species> limitedSpeciesList = [];
   @override
@@ -39,7 +38,7 @@ class _RootPageState extends State<RootPage> {
       });
     });
   }
-  
+
   List<Species> favorites = [];
   List<Plant> myCart = [];
 
@@ -51,7 +50,7 @@ class _RootPageState extends State<RootPage> {
       HomePage(
         speciesList: speciesList,
         recommendedSpecies: recommendedSpecies,
-        limitedSpeciesList: limitedSpeciesList, 
+        limitedSpeciesList: limitedSpeciesList,
       ),
       FavoritePage(
         favoritedPlants: favorites,
@@ -94,11 +93,12 @@ class _RootPageState extends State<RootPage> {
                 fontSize: 24,
               ),
             ),
-            Icon(
-              Icons.notifications,
-              color: Constants.blackColor,
-              size: 30.0,
-            )
+            // Notification icon commented out
+            // Icon(
+            //  Icons.notifications,
+            // color: Constants.blackColor,
+            //  size: 30.0,
+            // )
           ],
         ),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,

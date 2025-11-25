@@ -30,8 +30,9 @@ class Constants {
   static const Color commonName = Color(0xFF3F51B5);
   static const Color scientificName = Color(0xFF009688);
   //Onboarding texts
-  static var ip = 'http://192.168.122.154:5000';
-  //static var ip = 'https://leafspecbackend-production-382c.up.railway.app/';
+  //static var ip = 'http://192.168.1.15:5000';
+  static var ip = 'https://draconially-cherishable-ligia.ngrok-free.dev';
+
   static var titleOne = "Learn more about plants";
   static var descriptionOne =
       "Get to know more about plants and their species.";

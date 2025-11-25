@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:leafspec/constants.dart';
 import 'package:leafspec/models/user.dart';
 import 'package:leafspec/services/user_store.dart';
-import 'package:leafspec/ui/screens/favorite_page.dart';
-import 'package:leafspec/ui/screens/settings.dart';
+import 'package:leafspec/ui/screens/faq_page.dart';
+import 'package:leafspec/ui/screens/settings_page.dart';
 import 'package:leafspec/ui/screens/signin_page.dart';
+import 'package:leafspec/ui/screens/user_info_page.dart';
 import 'package:leafspec/ui/screens/widgets/logout_dialog.dart';
 import 'package:leafspec/ui/screens/widgets/profile_widget.dart';
 import 'package:page_transition/page_transition.dart';
@@ -18,6 +19,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfileState extends State<ProfilePage> {
   User user = UserStore().getUser();
+  // This page is read-only now; user is loaded from UserStore
 
   void showLogoutDialog(BuildContext context) async {
     final bool? shouldLogout = await showDialog<bool>(
@@ -60,32 +62,6 @@ class _ProfileState extends State<ProfilePage> {
               ),
             ),
             const SizedBox(
-              height: 10,
-            ),
-            SizedBox(
-              width: size.width * .3,
-              child: Row(
-                children: [
-                  Text(
-                    user.name,
-                    style: TextStyle(
-                      color: Constants.blackColor,
-                      fontSize: 20,
-                    ),
-                  ),
-                  SizedBox(
-                      height: 24,
-                      child: Image.asset("assets/images/verified.png")),
-                ],
-              ),
-            ),
-            Text(
-              user.email,
-              style: TextStyle(
-                color: Constants.blackColor.withOpacity(.3),
-              ),
-            ),
-            const SizedBox(
               height: 30,
             ),
             SizedBox(
@@ -94,16 +70,25 @@ class _ProfileState extends State<ProfilePage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  ProfileWidget(
-                    icon: Icons.person,
-                    title: 'My Profile',
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          PageTransition(
+                              child: const UserInfoPage(),
+                              type: PageTransitionType.rightToLeft));
+                    },
+                    child: ProfileWidget(
+                      icon: Icons.person,
+                      title: 'My Profile',
+                    ),
                   ),
                   GestureDetector(
                     onTap: () {
                       Navigator.push(
                           context,
                           PageTransition(
-                              child: RootWidget(),
+                              child: const SettingsPage(),
                               type: PageTransitionType.rightToLeft));
                     },
                     child: ProfileWidget(
@@ -111,18 +96,27 @@ class _ProfileState extends State<ProfilePage> {
                       title: 'Settings',
                     ),
                   ),
-                  ProfileWidget(
-                    icon: Icons.notifications,
-                    title: 'Notifications',
+                  // ProfileWidget(
+                  //   icon: Icons.notifications,
+                  //   title: 'Notifications',
+                  // ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          PageTransition(
+                              child: const FAQPage(),
+                              type: PageTransitionType.rightToLeft));
+                    },
+                    child: ProfileWidget(
+                      icon: Icons.chat,
+                      title: 'FAQs',
+                    ),
                   ),
-                  ProfileWidget(
-                    icon: Icons.chat,
-                    title: 'FAQs',
-                  ),
-                  ProfileWidget(
-                    icon: Icons.share,
-                    title: 'Share',
-                  ),
+                  // ProfileWidget(
+                  //   icon: Icons.share,
+                  //   title: 'Share',
+                  // ),
                   GestureDetector(
                     onTap: () {
                       showLogoutDialog(context);

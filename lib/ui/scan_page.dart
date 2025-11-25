@@ -47,43 +47,45 @@ class _ScanPageState extends State<ScanPage> {
     var response = await request.send();
 
     if (response.statusCode == 200) {
-        var responseData = await http.Response.fromStream(response);
-        var result = json.decode(responseData.body);
-       
-        // Check if the image is identified as a plant
-        if (result['is_plant'] == true) {
-          setState(() {
-            resultController.text = result['predicted_species'].toString();
-            confidenceController.text = result['species_confidence'].toString();
-            _isLoading = false;
-          });
-          print("Prediction: ${result['predicted_species']}");
-          print("Species confidence: ${result['species_confidence']}");
-          print("Binary confidence: ${result['binary_confidence']}");
-        } else {
-          // Image is not identified as a plant
-          setState(() {
-            _isLoading = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(result['message'] ?? "The uploaded image is not a plant leaf."),
-              backgroundColor: Colors.orange,
-            ),
-          );
-          print("Not a plant - Binary confidence: ${result['binary_confidence']}");
-        }
+      var responseData = await http.Response.fromStream(response);
+      var result = json.decode(responseData.body);
+
+      // Check if the image is identified as a plant
+      if (result['is_plant'] == true) {
+        setState(() {
+          resultController.text = result['predicted_species'].toString();
+          confidenceController.text = result['species_confidence'].toString();
+          _isLoading = false;
+        });
+        print("Prediction: ${result['predicted_species']}");
+        print("Species confidence: ${result['species_confidence']}");
+        print("Binary confidence: ${result['binary_confidence']}");
+      } else {
+        // Image is not identified as a plant
+        setState(() {
+          _isLoading = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                result['message'] ?? "The uploaded image is not a plant leaf."),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        print(
+            "Not a plant - Binary confidence: ${result['binary_confidence']}");
+      }
     } else {
       var responseData = await http.Response.fromStream(response);
-        var result = json.decode(responseData.body);
-        if (result['error'] != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(result['error']),
-              backgroundColor: Colors.red,
-            ),
-          );
-        }
+      var result = json.decode(responseData.body);
+      if (result['error'] != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(result['error']),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
       setState(() {
         _isLoading = false;
       });
@@ -317,26 +319,26 @@ class _ScanPageState extends State<ScanPage> {
                     ),
                   ),
                 ),
-                GestureDetector(
-                  onTap: () {
-                    debugPrint('favorite');
-                  },
-                  child: Container(
-                    height: 40,
-                    width: 40,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(25),
-                      color: Constants.primaryColor.withOpacity(.15),
-                    ),
-                    child: IconButton(
-                      onPressed: () {},
-                      icon: Icon(
-                        Icons.share,
-                        color: Constants.primaryColor,
-                      ),
-                    ),
-                  ),
-                ),
+                // GestureDetector(
+                //   onTap: () {
+                //     debugPrint('favorite');
+                //   },
+                //   child: Container(
+                //     height: 40,
+                //     width: 40,
+                //     decoration: BoxDecoration(
+                //       borderRadius: BorderRadius.circular(25),
+                //       color: Constants.primaryColor.withOpacity(.15),
+                //     ),
+                //     child: IconButton(
+                //       onPressed: () {},
+                //       icon: Icon(
+                //         Icons.share,
+                //         color: Constants.primaryColor,
+                //       ),
+                //     ),
+                //   ),
+                // ),
               ],
             ),
           ),
@@ -416,7 +418,10 @@ class _ScanPageState extends State<ScanPage> {
 
                           // Results section with loading indicator
                           if (_isLoading)
-                            CircularProgressIndicator(color: Constants.primaryColor, backgroundColor: Colors.grey[300],)
+                            CircularProgressIndicator(
+                              color: Constants.primaryColor,
+                              backgroundColor: Colors.grey[300],
+                            )
                           else if (resultController.text.isNotEmpty)
                             Container(
                               padding: EdgeInsets.all(16),

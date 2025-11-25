@@ -10,19 +10,25 @@ class GoogleSignInService {
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: ['email', 'profile', 'openid'],
     signInOption: SignInOption.standard, // This enables account selection
-    clientId:
-        '100733375728-23i3kh54944h4folc9tmiq2f4j3bm68m.apps.googleusercontent.com',
+    serverClientId:
+        '879957327633-lmgr5nnt3qq8l6mkcorj05j093rbnauk.apps.googleusercontent.com',
   );
 
   Future<void> signInWithGoogle(BuildContext context) async {
+    print("Google Sign-In initiated");
     try {
       // This will show the account picker
+      print("Starting Google Sign-In");
       await _googleSignIn
           .signOut(); // Sign out first to always show account picker
+      print("1");
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+      print("2");
 
       if (googleUser != null) {
         // Show loading indicator
+        print("3");
+
         showDialog(
           context: context,
           barrierDismissible: false,
@@ -32,15 +38,19 @@ class GoogleSignInService {
             );
           },
         );
+        print("4");
 
         final GoogleSignInAuthentication googleAuth =
             await googleUser.authentication;
+        print("5");
 
         if (googleAuth.idToken != null) {
           final idToken = googleAuth.idToken!;
+          print("7");
 
           // Make your API call
           var url = Uri.parse('${Constants.ip}/google_sign_in');
+          print("6");
           var response = await http.post(
             url,
             headers: <String, String>{
@@ -53,10 +63,11 @@ class GoogleSignInService {
               'photo_url': googleUser.photoUrl ?? '',
             }),
           );
+          print("8");
 
           // Remove loading indicator
           Navigator.pop(context);
-
+          print("9");
           if (response.statusCode == 200 || response.statusCode == 201) {
             var data = jsonDecode(response.body);
             print("Login successful! User ID: ${data['user_id']}");
